@@ -1,0 +1,25 @@
+<form action="/articles/add" method="POST">
+    <input type="text" name="title" placeholder="Заголовок" required>
+    <textarea name="content" placeholder="Текст статьи" required></textarea>
+    <button type="submit">Добавить</button>
+</form>
+
+<hr>
+
+<h2>Список опубликованных статей:</h2>
+<% if (articles.length > 0) { %>
+    <ul>
+        <% articles.forEach(article => { %>
+            <li>
+                <strong><%= article.title %></strong>
+                <p><%= article.content %></p>
+                <form action="/articles/delete/<%= article._id %>?_method=DELETE" method="POST" style="display:inline;">
+                   <button type="submit" onclick="return confirm('Удалить?')">Удалить</button>
+                </form>
+            </li>
+        <% }) %>
+    </ul>
+<% } else { %>
+    <p>В базе пока пусто.</p>
+<% } %>
+
